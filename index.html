@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mis gastos</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/favicon.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="theme-color" content="#d9602b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Mis gastos">
+<style>
+:root{--bg:#faf7f2;--card:#fff;--tx:#2a2420;--mu:#7a6f66;--ac:#d9602b;--ac2:#fbe5d8;--bd:#eadfd3;--ok:#2f8f5b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1b1815;--card:#26221e;--tx:#f3ece4;--mu:#a69b90;--ac:#f0884f;--ac2:#3a2a20;--bd:#38322b;--ok:#5cc489;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1b1815;--card:#26221e;--tx:#f3ece4;--mu:#a69b90;--ac:#f0884f;--ac2:#3a2a20;--bd:#38322b;--ok:#5cc489;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.4 system-ui,-apple-system,Segoe UI,sans-serif;padding-bottom:80px}
+.w{max-width:520px;margin:0 auto;padding:14px}
+h1{font-size:20px;margin:4px 0 12px}
+.tot{background:var(--ac);color:#fff;border-radius:18px;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.tot small{opacity:.9;display:block;font-size:13px}.tot b{font-size:28px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.cat{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:14px 8px;text-align:center;font-size:15px;color:var(--tx);cursor:pointer}
+.cat span{display:block;font-size:30px}.cat em{display:block;font-style:normal;color:var(--mu);font-size:12px;margin-top:2px}
+.cat:active{background:var(--ac2)}
+nav{position:fixed;bottom:0;left:0;right:0;background:var(--card);border-top:1px solid var(--bd);display:flex;padding-bottom:env(safe-area-inset-bottom,0px)}
+nav button{flex:1;background:none;border:0;padding:10px 2px;color:var(--mu);font-size:11px}
+nav button span{display:block;font-size:20px}nav .on{color:var(--ac);font-weight:700}
+.row{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:10px 12px;margin-bottom:8px}
+.rh{display:flex;align-items:center;gap:10px}.rh .n{flex:1}.rh .a{font-weight:700}
+.chk{width:24px;height:24px;border-radius:7px;border:2px solid var(--bd);display:grid;place-items:center;font-size:15px;color:#fff}
+.chk.on{background:var(--ok);border-color:var(--ok)}
+.add{border:0;background:var(--ac2);color:var(--ac);width:32px;height:32px;border-radius:50%;font-size:20px}
+.it{display:flex;justify-content:space-between;gap:8px;padding:6px 0 0 34px;color:var(--mu);font-size:14px;cursor:pointer}
+.wk{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.wk button,.btn{background:var(--card);border:1px solid var(--bd);color:var(--tx);border-radius:10px;padding:8px 14px;font-size:15px}
+.btn.p{background:var(--ac);color:#fff;border:0;width:100%;padding:14px;font-size:16px;font-weight:600;margin-top:8px}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+.cal i{font-style:normal;font-size:12px;color:var(--mu)}
+.d{aspect-ratio:1;border-radius:10px;background:var(--card);border:1px solid var(--bd);font-size:14px;padding-top:4px;color:var(--tx)}
+.d small{display:block;font-size:9px;color:var(--ac);font-weight:700}.d.s{outline:2px solid var(--ac)}.d.e{visibility:hidden}
+.sh{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:flex-end;z-index:9}.sh.o{display:flex}
+.sc{background:var(--card);width:100%;max-width:520px;margin:0 auto;border-radius:22px 22px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom,0px))}
+.sc h2{margin:0 0 10px;font-size:18px}
+input,textarea{width:100%;border:1px solid var(--bd);background:var(--bg);color:var(--tx);border-radius:12px;padding:12px;font-size:18px;margin-bottom:8px;font-family:inherit}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}.chips button{border:1px solid var(--bd);background:var(--ac2);color:var(--ac);border-radius:20px;padding:6px 12px;font-size:14px}
+.ph{display:flex;gap:10px;align-items:center;margin-bottom:8px}.ph img{width:64px;height:64px;object-fit:cover;border-radius:10px}
+.hint{color:var(--mu);font-size:13px}
+.rs{font-size:14px;border-bottom:1px solid var(--bd);padding:8px 0;display:flex;justify-content:space-between;gap:8px}
+.tag{font-size:12px;color:var(--mu)}
+select{padding:8px;border-radius:10px;border:1px solid var(--bd);background:var(--card);color:var(--tx);font-size:15px;margin-bottom:10px}
+</style></head><body>
+<div class="w" id="app"></div>
+<nav id="nav"></nav>
+<div class="sh" id="sh"><div class="sc" id="sc"></div></div>
+<script>
+const C=[["📦","Envíos"],["🛵","Delivery"],["🚌","Pasajes"],["🎀","Cintas"],["🧵","Tela yute"],["📥","Cajas"],["📮","Paquetería"],["🍽️","Almuerzo"],["🎨","Vinil textil"],["🏷️","Vinil adhesivo"],["➕","Otro"]];
+const $=s=>document.querySelector(s);
+const p2=n=>String(n).padStart(2,"0"),ymd=d=>d.getFullYear()+"-"+p2(d.getMonth()+1)+"-"+p2(d.getDate());
+const pd=s=>{const[a,b,c]=s.split("-");return new Date(+a,b-1,+c)};
+const ws=d=>{const x=new Date(d);x.setDate(x.getDate()-((x.getDay()+6)%7));x.setHours(0,0,0,0);return x};
+const fm=n=>(Math.round(n*100)/100).toLocaleString("es-BO")+" Bs";
+const MS=["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
+const fd=s=>{const d=pd(s);return d.getDate()+" "+MS[d.getMonth()].slice(0,3)};
+let items=[],tab=0,wOff=0,cm=new Date(),selDay=ymd(new Date()),rng="week",photo="";
+try{items=JSON.parse(localStorage.getItem("gh")||"null")||[]}catch(e){}
+if(!items.length){const t=new Date();const s=(o,c,a,n)=>{const d=new Date(t);d.setDate(d.getDate()-o);items.push({id:Math.random().toString(36).slice(2),cat:c,amt:a,date:ymd(d),note:n||"",photo:""})};
+s(0,7,26,"Almuerzo");s(0,2,8);s(1,0,35,"Envío a Cochabamba");s(1,1,12);s(2,8,129,"");s(3,3,15);s(3,2,6);s(4,5,6.5)}
+const save=()=>{try{localStorage.setItem("gh",JSON.stringify(items))}catch(e){alert("Memoria llena: borra fotos antiguas")}};
+const sum=a=>a.reduce((x,i)=>x+i.amt,0);
+const inW=(i,w)=>{const a=ymd(w),e=new Date(w);e.setDate(e.getDate()+6);return i.date>=a&&i.date<=ymd(e)};
+function openSheet(cat,date,e){
+  photo=e?e.photo:"";const c=e?e.cat:cat;
+  const rec=[...new Set(items.filter(i=>i.cat==c).sort((a,b)=>b.date.localeCompare(a.date)).map(i=>i.amt))].slice(0,4);
+  $("#sc").innerHTML=`<h2>${C[c][0]} ${C[c][1]}</h2>
+  <input id="am" type="number" inputmode="decimal" step="0.5" placeholder="¿Cuántos Bs?" value="${e?e.amt:""}">
+  ${rec.length?`<div class="chips">${rec.map(r=>`<button onclick="am.value=${r}">${r} Bs</button>`).join("")}</div>`:""}
+  <input id="dt" type="date" value="${e?e.date:date}">
+  <input id="nt" placeholder="Nota (opcional)" value="${e?e.note:""}">
+  <div class="ph"><label class="btn">📷 Foto de factura<input id="pf" type="file" accept="image/*" capture="environment" hidden></label><span id="pv">${photo?`<img src="${photo}">`:`<span class="hint">Opcional: puedes guardar sin foto</span>`}</span></div>
+  <button class="btn p" id="sv">Guardar</button>${e?`<button class="btn" style="width:100%;margin-top:8px;color:#c0392b" id="dl">Eliminar</button>`:""}
+  <button class="btn" style="width:100%;margin-top:8px" onclick="closeS()">Cancelar</button>`;
+  $("#sh").classList.add("o");setTimeout(()=>!e&&$("#am").focus(),50);
+  $("#pf").onchange=ev=>{const f=ev.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,700/Math.max(im.width,im.height)),cv=document.createElement("canvas");cv.width=im.width*k;cv.height=im.height*k;cv.getContext("2d").drawImage(im,0,0,cv.width,cv.height);photo=cv.toDataURL("image/jpeg",.55);$("#pv").innerHTML=`<img src="${photo}">`};im.src=r.result};r.readAsDataURL(f)};
+  $("#sv").onclick=()=>{const a=parseFloat($("#am").value);if(!(a>0)){$("#am").focus();return}
+    const o={id:e?e.id:Math.random().toString(36).slice(2),cat:c,amt:a,date:$("#dt").value||date,note:$("#nt").value,photo};
+    e?items[items.findIndex(i=>i.id==e.id)]=o:items.push(o);save();closeS();render()};
+  if(e)$("#dl").onclick=()=>{items=items.filter(i=>i.id!=e.id);save();closeS();render()};
+}
+const closeS=()=>$("#sh").classList.remove("o");
+$("#sh").onclick=e=>{if(e.target.id=="sh")closeS()};
+const edit=id=>openSheet(0,"",items.find(i=>i.id==id));
+const itRow=i=>`<div class="it" onclick="edit('${i.id}')"><span>${fd(i.date)}${i.note?" · "+i.note:""} ${i.photo?"📷":""}</span><span>${fm(i.amt)}</span></div>`;
+function render(){
+  const w0=new Date(ws(new Date()));w0.setDate(w0.getDate()+7*wOff);const wi=items.filter(i=>inW(i,w0));
+  const wend=new Date(w0);wend.setDate(wend.getDate()+6);
+  const wl=fd(ymd(w0))+" – "+fd(ymd(wend));
+  let h="";
+  if(tab==0){const cw=items.filter(i=>inW(i,ws(new Date())));
+    h=`<h1>Hola 👋 ¿En qué gastaste?</h1><div class="tot"><div><small>Esta semana</small><b>${fm(sum(cw))}</b></div><div>${cw.length} gastos</div></div>
+    <div class="grid">${C.map((c,k)=>`<button class="cat" onclick="openSheet(${k},'${ymd(new Date())}')"><span>${c[0]}</span>${c[1]}<em>${fm(sum(cw.filter(i=>i.cat==k)))}</em></button>`).join("")}</div>`}
+  if(tab==1){h=`<div class="wk"><button onclick="wOff--;render()">‹</button><b>${wl}</b><button onclick="wOff++;render()">›</button></div>
+    <div class="tot"><div><small>Total de la semana</small><b>${fm(sum(wi))}</b></div></div>
+    ${C.map((c,k)=>{const l=wi.filter(i=>i.cat==k).sort((a,b)=>a.date.localeCompare(b.date));return `<div class="row"><div class="rh"><div class="chk ${l.length?"on":""}">${l.length?"✓":""}</div><div class="n">${c[0]} ${c[1]}</div><div class="a">${l.length?fm(sum(l)):""}</div><button class="add" onclick="openSheet(${k},'${ymd(new Date())}')">+</button></div>${l.map(itRow).join("")}</div>`}).join("")}`}
+  if(tab==2){const y=cm.getFullYear(),m=cm.getMonth(),f=(new Date(y,m,1).getDay()+6)%7,n=new Date(y,m+1,0).getDate();
+    let g="LMMJVSD".split("").map(x=>`<i>${x}</i>`).join("")+'<span class="d e"></span>'.repeat(f);
+    for(let d=1;d<=n;d++){const s=y+"-"+p2(m+1)+"-"+p2(d),t=sum(items.filter(i=>i.date==s));g+=`<button class="d ${s==selDay?"s":""}" onclick="selDay='${s}';render()">${d}<small>${t?Math.round(t):""}</small></button>`}
+    const di=items.filter(i=>i.date==selDay);
+    h=`<div class="wk"><button onclick="cm=new Date(${y},${m-1},1);render()">‹</button><b>${MS[m]} ${y}</b><button onclick="cm=new Date(${y},${m+1},1);render()">›</button></div><div class="cal">${g}</div>
+    <h1 style="margin-top:16px">${fd(selDay)} · ${fm(sum(di))}</h1>${di.map(i=>`<div class="row" onclick="edit('${i.id}')"><div class="rh"><div class="n">${C[i.cat][0]} ${C[i.cat][1]} <span class="tag">${i.note}</span></div><div>${i.photo?"📷 ":""}<b>${fm(i.amt)}</b></div></div></div>`).join("")||'<p class="hint">Sin gastos este día.</p>'}
+    <button class="btn p" onclick="openSheet(10,'${selDay}')">+ Agregar gasto a este día</button>`}
+  if(tab==3){const t=new Date(),a=rng=="week"?ymd(ws(t)):rng=="month"?ymd(new Date(t.getFullYear(),t.getMonth(),1)):"0";
+    const l=items.filter(i=>i.date>=a).sort((x,y)=>x.date.localeCompare(y.date)),sp=l.filter(i=>!i.photo).length;
+    h=`<h1>Reembolso</h1><select onchange="rng=this.value;render()"><option value="week" ${rng=="week"?"selected":""}>Esta semana</option><option value="month" ${rng=="month"?"selected":""}>Este mes</option><option value="all" ${rng=="all"?"selected":""}>Todo</option></select>
+    <div class="tot"><div><small>Total a reembolsar</small><b>${fm(sum(l))}</b></div><div>${l.length} gastos</div></div>
+    <p class="hint">${sp?sp+" gasto(s) sin foto: el registro igual sirve como respaldo.":"Todos tienen foto 📷"}</p>
+    ${l.map(i=>`<div class="rs"><span>${fd(i.date)} · ${C[i.cat][1]}${i.note?" ("+i.note+")":""} ${i.photo?"📷":""}</span><b>${fm(i.amt)}</b></div>`).join("")}
+    <button class="btn p" id="cp">📋 Copiar resumen para enviar</button>`;
+    setTimeout(()=>{const b=$("#cp");if(b)b.onclick=()=>{const tx="Gastos a reembolsar\n"+l.map(i=>fd(i.date)+" - "+C[i.cat][1]+(i.note?" ("+i.note+")":"")+": "+i.amt+" Bs").join("\n")+"\nTOTAL: "+sum(l)+" Bs";
+      try{navigator.clipboard.writeText(tx).then(()=>b.textContent="✓ Copiado")}catch(e){prompt("Copia este texto:",tx)}}},0)}
+  $("#app").innerHTML=h;
+  $("#nav").innerHTML=[["➕","Registrar"],["📋","Semana"],["📅","Calendario"],["💰","Reembolso"]].map((x,k)=>`<button class="${k==tab?"on":""}" onclick="tab=${k};render()"><span>${x[0]}</span>${x[1]}</button>`).join("");
+}
+render();
+if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
+</script></body></html>
